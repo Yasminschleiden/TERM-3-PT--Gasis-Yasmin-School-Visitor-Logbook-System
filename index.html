@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Visitor Logbook System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>School Logbook</h2>
+
+        <a class="active" onclick="showPage('dashboard', this)">Dashboard</a>
+        <a onclick="showPage('registration', this)">Register Visitor</a>
+        <a onclick="showPage('records', this)">Visitor Records</a>
+    </div>
+
+    <div class="main">
+
+        <!-- DASHBOARD -->
+        <div id="dashboard" class="page">
+            <header>
+                <h1>Dashboard</h1>
+                <div class="date" id="currentDate"></div>
+            </header>
+
+            <div class="cards">
+                <div class="card">
+                    <h3>Total Visitors Today</h3>
+                    <p id="totalVisitors">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Currently Inside</h3>
+                    <p id="insideVisitors">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Completed Visits</h3>
+                    <p id="completedVisitors">0</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Welcome!</h2>
+                <p>
+                    Welcome to the School Visitor Logbook System.
+                    Manage visitor registrations, monitor school
+                    entry and exit, and maintain visitor records.
+                </p>
+            </div>
+        </div>
+
+        <!-- REGISTRATION -->
+        <div id="registration" class="page hidden">
+            <header>
+                <h1>Visitor Registration</h1>
+            </header>
+
+            <div class="section">
+                <h2>Visitor Information</h2>
+
+                <form id="visitorForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>Full Name *</label>
+                            <input type="text" id="name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Contact Number</label>
+                            <input type="tel" id="contact">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Address / Organization</label>
+                            <input type="text" id="address">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Purpose of Visit *</label>
+                            <select id="purpose" required>
+                                <option value="">Select Purpose</option>
+                                <option>Meeting</option>
+                                <option>Parent/Guardian Concern</option>
+                                <option>Official Business</option>
+                                <option>Delivery</option>
+                                <option>School Activity</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Person / Office to Visit *</label>
+                            <input type="text" id="person" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Visitor Type</label>
+                            <select id="visitorType">
+                                <option>Parent/Guardian</option>
+                                <option>Guest</option>
+                                <option>Government Personnel</option>
+                                <option>Supplier</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Remarks</label>
+                            <textarea id="remarks" rows="3"></textarea>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        Register Visitor
+                    </button>
+
+                </form>
+            </div>
+        </div>
+
+        <!-- VISITOR RECORDS -->
+        <div id="records" class="page hidden">
+            <header>
+                <h1>Visitor Records</h1>
+            </header>
+
+            <div class="section">
+
+                <h2>Registered Visitors</h2>
+
+                <input
+                    type="text"
+                    class="search-box"
+                    id="search"
+                    placeholder="Search visitor name..."
+                >
+
+                <br>
+
+                <button class="export-btn" onclick="exportCSV()">
+                    Export CSV
+                </button>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Contact</th>
+                                <th>Purpose</th>
+                                <th>Person to Visit</th>
+                                <th>Date</th>
+                                <th>Time In</th>
+                                <th>Time Out</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="visitorTable"></tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
